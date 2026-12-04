@@ -1,0 +1,64 @@
+name: Compressor
+description: Compress the images of a pull request with Compressor, commit the smaller files and comment with the savings
+author: Compressor
+
+branding:
+  icon: minimize-2
+  color: orange
+
+inputs:
+  api-key:
+    description: Your Compressor API key. Keep it in a secret.
+    required: true
+  paths:
+    description: Files, folders and patterns to look in, one per line. The default is the whole repository.
+    required: false
+    default: "."
+  extensions:
+    description: The file extensions to compress, separated by commas.
+    required: false
+    default: jpg,jpeg,png,webp,avif
+  level:
+    description: "How hard to compress: medium, high or ultra. The default is the one of the API (high)."
+    required: false
+    default: ""
+  min-savings:
+    description: Keep a result only when it is at least this many percent smaller than the original.
+    required: false
+    default: "2"
+  all-files:
+    description: Compress every matching file in the repository, not only the ones the pull request changed.
+    required: false
+    default: "false"
+  commit:
+    description: Commit the compressed files and push them to the branch. With false they are left in the workspace for later steps.
+    required: false
+    default: "true"
+  commit-message:
+    description: The message of that commit.
+    required: false
+    default: Compress images
+  comment:
+    description: Comment on the pull request with the savings.
+    required: false
+    default: "true"
+  token:
+    description: The token used to read the pull request and to comment on it.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  files:
+    description: How many files were made smaller.
+  saved-bytes:
+    description: The bytes saved in total.
+  saved-percent:
+    description: The share of the original size that was saved, in percent.
+  committed:
+    description: Whether a commit was pushed (true or false).
+  commit-sha:
+    description: The SHA of that commit.
+
+runs:
+  using: node24
+  main: src/main.mjs

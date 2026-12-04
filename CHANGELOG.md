@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - Unreleased
+
+### Added
+
+- Compresses the images a pull request adds or changes, commits the smaller files to its branch and comments with
+  the savings. After a push to the pull request, only the images of that push are sent.
+- Inputs for the paths and extensions to look at, the compression level, the smallest saving worth a commit, and
+  for turning the commit or the comment off.
+- Works outside pull requests too (on a push, a schedule or by hand), for every matching file in the repository.
+- A job summary, and outputs with the number of files, the bytes saved and the commit.

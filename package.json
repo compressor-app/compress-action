@@ -1,0 +1,15 @@
+{
+  "name": "compress-action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A GitHub Action that compresses the images of a pull request with Compressor",
+  "author": "Compressor",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
