@@ -128,7 +128,7 @@ Fail a pull request that adds unoptimized images, without changing it:
 
 - if: steps.compressor.outputs.files != '0'
   run: |
-    echo "::error::${{ steps.compressor.outputs.files }} images can be made smaller. Run: npx cmpsr <files> --in-place"
+    echo "::error::${{ steps.compressor.outputs.files }} images can be made smaller. Run: npx @compressor-app/cli <files> --in-place"
     exit 1
 ```
 

@@ -274,7 +274,7 @@ async function main() {
             throw new Failure(`The commit could not be pushed to ${branch}. The job needs the permission "contents: write", and the branch must not have moved since it was checked out.\n${err.stderr || err.message}`);
         }
     } else if (sorted.kept.length > 0) {
-        note = fork ? "Not committed: the pull request comes from a fork. Run `npx cmpsr` on these files to get the same result." : "Not committed: the files are changed in the workspace of this run only.";
+        note = fork ? "Not committed: the pull request comes from a fork. Run `npx @compressor-app/cli` on these files to get the same result." : "Not committed: the files are changed in the workspace of this run only.";
     }
 
     const markdown = report(sorted, { commit: sha ? sha.slice(0, 7) : null, note });
