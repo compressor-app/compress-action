@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1](https://github.com/compressor-app/compress-action/compare/v1.0.0...v1.0.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* name the action Compress Images with Compressor ([f71dbaf](https://github.com/compressor-app/compress-action/commit/f71dbaf80886f5702c68d85ad7700d0838ebea3b))
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
