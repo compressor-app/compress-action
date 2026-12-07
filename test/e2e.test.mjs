@@ -408,7 +408,8 @@ test("outside a pull request every matching file is taken and pushed to the bran
     assert.deepEqual(run.github.calls, []);
 });
 
-test("a file that fails is reported and the others are still committed", async () => {
+// The stand-in API fails a file by its name; a real one has no reason to.
+test("a file that fails is reported and the others are still committed", { skip: external }, async () => {
     const run = await scenario({ files: { "a.png": image(1000), "fail.png": image(1000) } });
 
     assert.equal(run.status, 0, run.log);
@@ -418,7 +419,8 @@ test("a file that fails is reported and the others are still committed", async (
     assert.match(run.github.comments[0].body, /1 image could not be processed: `fail\.png`/);
 });
 
-test("the run fails when no file could be processed", async () => {
+// The stand-in API fails a file by its name; a real one has no reason to.
+test("the run fails when no file could be processed", { skip: external }, async () => {
     const run = await scenario({ files: { "fail.png": image(1000) } });
 
     assert.equal(run.status, 1);
