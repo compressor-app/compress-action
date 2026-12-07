@@ -1,10 +1,10 @@
 # Compressor for GitHub Actions
 
+[![CI](https://github.com/compressor-app/compress-action/actions/workflows/ci.yml/badge.svg)](https://github.com/compressor-app/compress-action/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Compresses the images of a pull request with [Compressor](https://compressor.app), commits the smaller files to the branch and comments with the savings.
 
 [Documentation](https://compressor.app/docs/api/github-action) · [API keys](https://app.compressor.app/api/keys) · [Help](https://compressor.app/help)
-
-> **Status:** 0.1.0, a pre-release. There is no `v1` tag yet; it is created with the first release.
 
 > ### Compressor
 >
