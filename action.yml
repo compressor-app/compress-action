@@ -1,4 +1,4 @@
-name: Compressor
+name: Compress Images with Compressor
 description: Compress the images of a pull request with Compressor, commit the smaller files and comment with the savings
 author: Compressor
 
