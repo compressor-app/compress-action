@@ -1,6 +1,6 @@
 {
   "name": "compress-action",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "A GitHub Action that compresses the images of a pull request with Compressor",
   "author": "Compressor",
