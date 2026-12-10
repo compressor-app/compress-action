@@ -1,0 +1,10 @@
+{
+    "version": "1.0.1",
+    "files": {
+        "cmpsr-darwin-arm64.tar.gz": "43b02b828ea93961f017bf662c18ca11f1480054fcfb20d9862c9e2448b828b2",
+        "cmpsr-darwin-x64.tar.gz": "b5ebce0156cf54e5878215c49449d8f02097fba95698be42167c79da3f2d9cbc",
+        "cmpsr-linux-arm64.tar.gz": "308734140f83a4bb9f391ddff0ba78d1dd1ce8a1be19a314c66573b4a65ef4a0",
+        "cmpsr-linux-x64.tar.gz": "98c20fcdd7c2892b37ca1a3bbfa4fc5fbbe9362be8807f9de8ef8f9b9316787e",
+        "cmpsr-win32-x64.zip": "0cc9ef4c4094ff6d536a29a92a1cb19021d633686913e31dec91f2fdf7646742"
+    }
+}

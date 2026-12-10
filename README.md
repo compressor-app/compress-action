@@ -138,16 +138,16 @@ Fail a pull request that adds unoptimized images, without changing it:
 - A rejected API key or a used-up quota fails the step and leaves every file as it was.
 - The `defaults` of a `.cmpsrrc.json` in the repository apply, as they do to the [command line](https://compressor.app/docs/api/cli). A default that converts images renames them, and the references to them are yours to update.
 - On a branch that requires pull requests or signed commits, the push is refused. Use `commit: false` there, together with an action that opens a pull request.
-- The action needs no setup step: it brings its own copy of [`cmpsr`](https://github.com/compressor-app/compressor-cli), which has no dependencies.
+- The action needs no setup step. It downloads [`cmpsr`](https://github.com/compressor-app/compressor-cli), a single binary with no dependencies, from its GitHub release once per runner. The version and the checksum of the download are pinned in this repository (`vendor/cmpsr.json`), and a download that does not match is never run. Runners are supported on Linux and macOS (x64, arm64) and Windows (x64). On a runner that cannot reach github.com, set the environment variable `CMPSR_BINARY` to a `cmpsr` binary of your own.
 
 ## Development
 
 ```bash
 npm test             # unit tests, and the action end to end in a real git repository
-scripts/vendor.sh    # refresh vendor/cmpsr.mjs from a checkout of compressor-cli
+scripts/vendor.sh    # pin the latest cmpsr release (version and checksums) in vendor/cmpsr.json
 ```
 
-The tests need no API key: they run the bundled `cmpsr` against a stand-in for the API. Set `COMPRESSOR_API_URL` and `COMPRESSOR_TEST_KEY` to run them against a real one.
+The tests need no API key: they run the pinned `cmpsr` against a stand-in for the API. Set `COMPRESSOR_API_URL` and `COMPRESSOR_TEST_KEY` to run them against a real one.
 
 ## License
 

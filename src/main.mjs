@@ -4,10 +4,9 @@ import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { cmpsr } from "./cmpsr.mjs";
 import { MARKER, chunks, extensions, flag, hasExtension, input, list, report, sort } from "./lib.mjs";
 
-const CMPSR = fileURLToPath(new URL("../vendor/cmpsr.mjs", import.meta.url));
 const BOT = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"];
 
 const FATAL = {
@@ -110,17 +109,17 @@ async function comment(repository, number, body) {
 
 // --- Compressing
 
-function compress(files, level) {
+function compress(binary, files, level) {
     const results = [];
 
     for (const group of chunks(files, 100)) {
-        const args = [CMPSR, "compress", "--in-place", "--json", "--no-progress", "--no-color"];
+        const args = ["compress", "--in-place", "--json", "--no-progress", "--no-color"];
 
         if (level) {
             args.push("--level", level);
         }
 
-        const run = spawnSync(process.execPath, [...args, "--", ...group.map((file) => `./${file}`)], {
+        const run = spawnSync(binary, [...args, "--", ...group.map((file) => `./${file}`)], {
             encoding: "utf8",
             maxBuffer: 256 * 1024 * 1024,
             env: { ...env, COMPRESSOR_API_KEY: input("api-key"), CMPSR_NO_KEYCHAIN: "1" }
@@ -220,6 +219,14 @@ async function main() {
         return;
     }
 
+    let binary;
+
+    try {
+        binary = await cmpsr();
+    } catch (err) {
+        throw new Failure(err.message);
+    }
+
     console.log(`Compressing ${files.length} image${files.length === 1 ? "" : "s"}…`);
 
     // Originals, to put back the files whose result is not worth a change.
@@ -232,7 +239,7 @@ async function main() {
     let results;
 
     try {
-        results = compress(files, level);
+        results = compress(binary, files, level);
     } catch (err) {
         files.forEach(restore);
 

@@ -21,3 +21,17 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+
+  # The action runs a binary now: check that every kind of runner gets one that starts.
+  binary:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-13, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test test/cmpsr.test.mjs
