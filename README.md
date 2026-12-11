@@ -4,7 +4,7 @@
 
 Compresses the images of a pull request with [Compressor](https://compressor.app), commits the smaller files to the branch and comments with the savings.
 
-[Documentation](https://compressor.app/docs/api/github-action) · [API keys](https://app.compressor.app/api/keys) · [Help](https://compressor.app/help)
+[Overview and recipes](https://compressor.app/integrations/github-action) · [Documentation](https://compressor.app/docs/api/github-action) · [API keys](https://app.compressor.app/api/keys) · [Help](https://compressor.app/help)
 
 > ### Compressor
 >
