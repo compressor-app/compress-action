@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/compressor-app/compress-action/actions/workflows/ci.yml/badge.svg)](https://github.com/compressor-app/compress-action/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> **Try Compressor free.** Every account starts with 200 MB of compression and full API access. No credit card needed. [Create a free account](https://app.compressor.app/signup?utm_source=github&utm_medium=readme&utm_campaign=compress-action)
+
 Compresses the images of a pull request with [Compressor](https://compressor.app), commits the smaller files to the branch and comments with the savings.
 
 [Overview and recipes](https://compressor.app/integrations/github-action) · [Documentation](https://compressor.app/docs/api/github-action) · [API keys](https://app.compressor.app/api/keys) · [Help](https://compressor.app/help)
