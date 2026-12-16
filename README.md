@@ -4,6 +4,8 @@
 
 > **Try Compressor free.** Every account starts with 200 MB of compression and full API access. No credit card needed. [Create a free account](https://app.compressor.app/signup?utm_source=github&utm_medium=readme&utm_campaign=compress-action)
 
+[![Watch the 32-second video: Compressor for GitHub pull requests](https://compressor.app/assets/images/videos/github-action-play.jpg)](https://compressor.app/videos/github-action)
+
 Compresses the images of a pull request with [Compressor](https://compressor.app), commits the smaller files to the branch and comments with the savings.
 
 [Overview and recipes](https://compressor.app/integrations/github-action) · [Documentation](https://compressor.app/docs/api/github-action) · [API keys](https://app.compressor.app/api/keys) · [Help](https://compressor.app/help)
